@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Relato – Sohbet Kartları</title>
+<meta name="description" content="Sevgilinle, arkadaşlarınla, ailenle oynayacağın yüzlerce soru kartı. Relato'yu App Store'dan ücretsiz indir.">
+<meta property="og:title" content="Relato – Sohbet Kartları">
+<meta property="og:description" content="Sorular basit, cevaplar değil 🔥 Relato'yu ücretsiz indir.">
+<meta property="og:image" content="https://getrelato.app/icon.png">
+<meta name="apple-itunes-app" content="app-id=6754848792">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  :root { --accent:#F75B39; --bg:#F2EFE7; --ink:#1d1b18; --muted:#6f6a62; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { background:var(--bg); color:var(--ink); }
+  body { font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded","Segoe UI",Roboto,sans-serif;
+         min-height:100vh; display:flex; flex-direction:column; align-items:center;
+         padding:calc(28px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom)); text-align:center; }
+  main { width:100%; max-width:420px; flex:1; display:flex; flex-direction:column; align-items:center; }
+  .icon { width:104px; height:104px; border-radius:24px; box-shadow:0 10px 30px rgba(247,91,57,.25); margin-top:24px; }
+  h1 { font-size:34px; font-weight:800; letter-spacing:-.5px; margin-top:18px; }
+  .tag { font-size:19px; font-weight:700; color:var(--accent); margin-top:6px; }
+  .lead { font-size:16px; line-height:1.5; color:var(--muted); margin-top:14px; }
+  .chips { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:20px; }
+  .chip { background:#fff; border-radius:999px; padding:7px 13px; font-size:14px; font-weight:600; }
+  .cta { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; margin-top:28px;
+         background:#000; color:#fff; text-decoration:none; border-radius:16px; padding:16px 18px;
+         font-size:18px; font-weight:700; }
+  .cta svg { width:22px; height:22px; fill:#fff; }
+  .free { font-size:13px; color:var(--muted); margin-top:10px; }
+
+  /* TikTok / Instagram içinden açılınca gösterilen rehber */
+  .guide { display:none; width:100%; background:#fff; border-radius:20px; padding:18px; margin-top:22px; text-align:left;
+           border:2px solid var(--accent); }
+  .guide.on { display:block; }
+  .guide h2 { font-size:17px; font-weight:800; margin-bottom:12px; }
+  .step { display:flex; gap:12px; align-items:center; padding:9px 0; font-size:16px; line-height:1.35; }
+  .num { flex:none; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff;
+         font-weight:800; display:flex; align-items:center; justify-content:center; font-size:15px; }
+  .dots { display:inline-block; background:#eee; border-radius:8px; padding:0 7px; font-weight:800; letter-spacing:1px; }
+  .copy { margin-top:10px; width:100%; border:0; background:var(--bg); border-radius:12px; padding:12px; font-size:15px;
+          font-weight:700; color:var(--ink); }
+  .arrow { display:none; position:fixed; top:calc(6px + env(safe-area-inset-top)); right:14px; z-index:9;
+           background:var(--accent); color:#fff; font-weight:800; font-size:14px; padding:8px 12px; border-radius:12px;
+           box-shadow:0 6px 18px rgba(0,0,0,.18); animation:bob 1s ease-in-out infinite; }
+  .arrow:before { content:""; position:absolute; top:-7px; right:16px; border:7px solid transparent; border-top:0;
+                  border-bottom-color:var(--accent); }
+  .arrow.on { display:block; }
+  @keyframes bob { 50% { transform:translateY(-5px); } }
+
+  footer { font-size:13px; color:var(--muted); margin-top:30px; }
+  footer a { color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="arrow" id="arrow">Buraya dokun <span class="dots">•••</span></div>
+
+<main>
+  <img class="icon" src="/icon.png" alt="Relato">
+  <h1>Relato</h1>
+  <p class="tag">Sorular basit, cevaplar değil 🔥</p>
+  <p class="lead">Sevgilinle, arkadaşlarınla, ailenle oynayacağın yüzlerce soru kartı. Uzun yolda, sofrada, parti öncesinde ya da yatmadan önce.</p>
+
+  <div class="chips">
+    <span class="chip">❤️ Sevgili</span>
+    <span class="chip">👯 Arkadaş</span>
+    <span class="chip">🎉 Parti Oyunu</span>
+    <span class="chip">🎲 Doğruluk-Cesaret</span>
+    <span class="chip">🤔 Ok mu Nok mu?</span>
+    <span class="chip">🔥 Tutku</span>
+    <span class="chip">💍 Evlilik</span>
+  </div>
+
+  <div class="guide" id="guide">
+    <h2>📲 TikTok içinden App Store açılmıyor. 2 adımda indir:</h2>
+    <div class="step"><span class="num">1</span><span>Sağ üstteki <span class="dots">•••</span> işaretine dokun</span></div>
+    <div class="step"><span class="num">2</span><span><b>"Tarayıcıda aç"</b> seçeneğine dokun, sonra <b>İndir</b>'e bas</span></div>
+    <button class="copy" id="copy">Ya da linki kopyala, Safari'ye yapıştır</button>
+  </div>
+
+  <a class="cta" id="cta" href="https://apps.apple.com/app/id6754848792">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
+    App Store'dan ücretsiz indir
+  </a>
+  <p class="free">Ücretsiz indir, her gün ücretsiz kart aç.</p>
+
+  <footer>
+    <a href="https://www.tiktok.com/@relato.app">TikTok @relato.app</a> ·
+    <a href="https://docs.google.com/document/d/1iy50Ylc1SBp_e9f4-Sq3z22MEpyXF8TdeKrJom-ljNY/edit">Gizlilik</a>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var APP_ID = "6754848792";
+  var ua = navigator.userAgent || "";
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = !isAndroid && (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+  // TikTok, Instagram, Facebook uygulama içi tarayıcıları
+  var inApp = /BytedanceWebview|musical_ly|TikTok|Instagram|FBAN|FBAV|FB_IAB/i.test(ua);
+
+  var httpsUrl = "https://apps.apple.com/app/id" + APP_ID;
+  // Uygulama içi tarayıcıda https linki çoğu zaman takılıyor; doğrudan App Store şemasını dene
+  var schemeUrl = "itms-apps://apps.apple.com/app/id" + APP_ID;
+
+  var cta = document.getElementById("cta");
+  var guide = document.getElementById("guide");
+  var arrow = document.getElementById("arrow");
+  var copyBtn = document.getElementById("copy");
+
+  var left = false;
+  document.addEventListener("visibilitychange", function () { if (document.hidden) left = true; });
+  window.addEventListener("pagehide", function () { left = true; });
+
+  function showGuide() { if (!left) { guide.classList.add("on"); arrow.classList.add("on"); } }
+
+  if (isIOS && inApp) {
+    cta.href = schemeUrl;
+    cta.addEventListener("click", function () { setTimeout(showGuide, 1200); });
+    // Önce kendimiz açmayı deneyelim, olmazsa rehberi göster
+    setTimeout(function () { location.href = schemeUrl; }, 800);
+    setTimeout(showGuide, 2200);
+  }
+
+  if (isAndroid) {
+    cta.lastChild.nodeValue = " Android sürümü çok yakında";
+    cta.removeAttribute("href");
+    cta.style.opacity = ".55";
+  }
+
+  copyBtn.addEventListener("click", function () {
+    var url = "https://getrelato.app";
+    function done() { copyBtn.textContent = "Kopyalandı ✓ Safari'yi açıp yapıştır"; }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, done);
+    else { var t = document.createElement("textarea"); t.value = url; document.body.appendChild(t); t.select();
+           try { document.execCommand("copy"); } catch (e) {} t.remove(); done(); }
+  });
+})();
+</script>
+</body>
+</html>
